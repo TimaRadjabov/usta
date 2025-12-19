@@ -6,13 +6,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { ROUTES } from '@shared/constants';
 import { SidebarNav } from './SidebarNav';
 import { SearchBar } from './SearchBar';
+import { Logo } from './Logo';
+import { ProfileBlock } from './ProfileBlock';
+import Link from 'next/link';
 
 export const Sidebar = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <aside
@@ -22,18 +24,18 @@ export const Sidebar = () => {
       style={{ zIndex: 1000 }}
     >
       {/* Логотип и кнопка collapse */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200">
+      <div className={`flex items-center justify-between ${isOpen ? 'p-4' : null} border-b border-gray-200`}>
         {isOpen && (
-          <Link href={ROUTES.HOME} className="text-2xl font-bold text-primary">
+          <Link href={ROUTES.HOME} className="text-2xl font-bold text-primary text-black">
             Usta.uz
           </Link>
         )}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2 hover:bg-gray-100 rounded-full transition"
+          className=" p-2 hover:bg-gray-100 rounded-full transition"
           aria-label="Toggle sidebar"
         >
-          {isOpen ? '◀' : '▶'}
+          {isOpen ?<Logo width={60} height={60} /> : <Logo width={60} height={60} />}
         </button>
       </div>
 
@@ -50,19 +52,7 @@ export const Sidebar = () => {
       </nav>
 
       {/* Профиль в нижней части */}
-      <div className="border-t border-gray-200 p-4">
-        <Link
-          href={ROUTES.MY_PROFILE}
-          className={`flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 transition ${
-            !isOpen && 'justify-center'
-          }`}
-        >
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white text-sm font-bold">
-            👤
-          </div>
-          {isOpen && <span className="font-medium">Профиль</span>}
-        </Link>
-      </div>
+      <ProfileBlock isOpen={isOpen} />
     </aside>
   );
 };

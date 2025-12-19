@@ -20,10 +20,15 @@ export const SidebarNav = ({ isOpen }: SidebarNavProps) => {
       icon: '🏠',
     },
     {
+      href: '/masters',
+      label: 'Каталог мастеров',
+      icon: '👥',
+    },
+    /* {
       href: ROUTES.SEARCH,
       label: 'Поисковый запрос',
       icon: '🔍',
-    },
+    }, */
     {
       href: '/explore',
       label: 'Интересное',
@@ -45,11 +50,6 @@ export const SidebarNav = ({ isOpen }: SidebarNavProps) => {
       label: 'Уведомления',
       icon: '❤️',
       badge: 1,
-    },
-    {
-      href: '/masters',
-      label: 'Каталог мастеров',
-      icon: '👥',
     },
   ];
 
