@@ -5,7 +5,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ROUTES } from '@shared/constants';
 import { SidebarNav } from './SidebarNav';
 import { SearchBar } from './SearchBar';
@@ -15,6 +15,16 @@ import Link from 'next/link';
 
 export const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
+
+  // Устанавливаем CSS-переменную с шириной сайдбара, чтобы layout мог её использовать
+  useEffect(() => {
+    const width = isOpen ? '16rem' : '5rem';
+    try {
+      document.documentElement.style.setProperty('--sidebar-width', width);
+    } catch (e) {
+      /* server-side safety */
+    }
+  }, [isOpen]);
 
   return (
     <aside
@@ -47,7 +57,7 @@ export const Sidebar = () => {
       )}
 
       {/* Навигация */}
-      <nav className="flex-1 overflow-y-auto">
+      <nav className="flex-1">
         <SidebarNav isOpen={isOpen} />
       </nav>
 

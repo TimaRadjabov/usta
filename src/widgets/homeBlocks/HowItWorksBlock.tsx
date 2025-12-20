@@ -6,10 +6,12 @@
 'use client';
 
 import { Button } from '@shared/ui';
+import { Search, Eye, MessageSquare, CheckCircle } from 'lucide-react';
+import React from 'react';
 
 interface Step {
   id: number;
-  icon: string;
+  icon: React.ReactNode;
   title: string;
   description: string;
 }
@@ -17,25 +19,25 @@ interface Step {
 const steps: Step[] = [
   {
     id: 1,
-    icon: '🔍',
+    icon: <Search className="w-12 h-12" />,
     title: 'Найдите',
     description: 'Выберите услугу и посмотрите анкеты мастеров.'
   },
   {
     id: 2,
-    icon: '👀',
+    icon: <Eye className="w-12 h-12" />,
     title: 'Сравните',
     description: 'Изучите портфолио, отзывы и цены.'
   },
   {
     id: 3,
-    icon: '💬',
+    icon: <MessageSquare className="w-12 h-12" />,
     title: 'Выберите',
     description: 'Напишите мастеру в чате или закажите звонок.'
   },
   {
     id: 4,
-    icon: '✅',
+    icon: <CheckCircle className="w-12 h-12" />,
     title: 'Оплатите',
     description: 'Оплатите безопасно через платформу после работы.'
   }
@@ -49,14 +51,14 @@ export const HowItWorksBlock = () => {
           Заказать услугу — просто
         </h2>
         
-        <p className="text-center text-gray-600 mb-12 text-lg">
+        <p className="text-center text-black mb-12 text-lg">
           4 простых шага от поиска до выполнения
         </p>
 
         {/* Сетка шагов */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {steps.map((step) => (
-            <div key={step.id} className="text-center">
+            <div key={step.id} className="text-center group">
               {/* Номер и иконка */}
               <div className="flex items-center justify-center mb-4">
                 <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-3xl font-bold text-black">
@@ -65,7 +67,9 @@ export const HowItWorksBlock = () => {
               </div>
 
               {/* Иконка */}
-              <div className="text-5xl mb-4">{step.icon}</div>
+              <div className="mb-4 text-gray-400 group-hover:text-primary transition flex justify-center">
+                {step.icon}
+              </div>
 
               {/* Текст */}
               <h3 className="font-bold text-lg mb-2 text-black">{step.title}</h3>
@@ -85,7 +89,7 @@ export const HowItWorksBlock = () => {
               console.log('view catalog');
             }}
           >
-             <span className='text-black'>👀 Посмотреть каталог</span>
+             <span className='text-black'>Посмотреть каталог</span>
           </Button>
         </div>
       </div>

@@ -24,7 +24,7 @@ export const NavItem = ({ href, label, icon, isOpen, badge }: NavItemProps) => {
         !isOpen && 'justify-center'
       }`}
     >
-      <div className="relative">
+      <div className="relative text-gray-400 group-hover:text-primary transition">
         {icon}
         {badge !== undefined && badge > 0 && (
           <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">

@@ -10,7 +10,15 @@ export default function Home() {
   return (
     <div className="space-y-0">
       {/* Блок 1: Герой */}
-      <div className="px-6 py-12">
+      <div className="px-6 py-12"
+      style={{
+        backgroundImage: 'url(/bg.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: '90% 10%',
+        backgroundRepeat: 'no-repeat',
+        minHeight: '400px',
+      }}
+      >
         <HeroBlock />
       </div>
 

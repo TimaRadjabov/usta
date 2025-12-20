@@ -33,7 +33,7 @@ export default function RootLayout({
           <Sidebar />
           
           {/* Main content */}
-          <main className="flex-1 ml-64">
+          <main className="flex-1" style={{ marginLeft: 'var(--sidebar-width)' }}>
             <div className="min-h-screen">
               {children}
             </div>

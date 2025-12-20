@@ -6,6 +6,7 @@
 
 import React, { useState } from 'react';
 import { Input } from '@shared/ui';
+import { Search } from 'lucide-react';
 
 export const SearchBar = () => {
   const [query, setQuery] = useState('');
@@ -30,10 +31,10 @@ export const SearchBar = () => {
         />
         <button
           type="submit"
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-primary transition"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition"
           aria-label="Search"
         >
-          🔍
+          <Search className="w-5 h-5" />
         </button>
       </div>
     </form>

@@ -7,6 +7,7 @@
 import React from 'react';
 import { ROUTES } from '@shared/constants';
 import { NavItem } from './NavItem';
+import { Home, Users, Star, Plus, MessageCircle, Heart } from 'lucide-react';
 
 interface SidebarNavProps {
   isOpen: boolean;
@@ -17,12 +18,12 @@ export const SidebarNav = ({ isOpen }: SidebarNavProps) => {
     {
       href: ROUTES.HOME,
       label: 'Главная',
-      icon: '🏠',
+      icon: <Home className="w-6 h-6" />,
     },
     {
       href: '/masters',
       label: 'Каталог мастеров',
-      icon: '👥',
+      icon: <Users className="w-6 h-6" />,
     },
     /* {
       href: ROUTES.SEARCH,
@@ -32,23 +33,23 @@ export const SidebarNav = ({ isOpen }: SidebarNavProps) => {
     {
       href: '/explore',
       label: 'Интересное',
-      icon: '🌟',
+      icon: <Star className="w-6 h-6" />,
     },
     {
       href: '/create',
       label: 'Разместить анкету',
-      icon: '➕',
+      icon: <Plus className="w-6 h-6" />,
     },
     {
       href: '/notifications',
       label: 'Сообщения',
-      icon: '💬',
+      icon: <MessageCircle className="w-6 h-6" />,
       badge: 3,
     },
     {
       href: '/likes',
       label: 'Уведомления',
-      icon: '❤️',
+      icon: <Heart className="w-6 h-6" />,
       badge: 1,
     },
   ];
