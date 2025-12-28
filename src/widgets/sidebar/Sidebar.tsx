@@ -6,15 +6,31 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ROUTES } from '@shared/constants';
-import { SidebarNav } from './SidebarNav';
+import { ROUTES, withLocale } from '@shared/constants';
+import { useLocale } from 'next-intl';
 import { SearchBar } from './SearchBar';
 import { Logo } from './Logo';
-import { ProfileBlock } from './ProfileBlock';
+import { SidebarContent } from './SidebarContent';
+import { LocaleSwitcher } from './LocaleSwitcher';
 import Link from 'next/link';
+import { AuthModal } from '@widgets/auth/AuthModal';
 
 export const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isAuthModalOpen, setAuthModalOpen] = useState(false);
+  const locale = useLocale();
+
+  useEffect(() => {
+    const handler = () => setAuthModalOpen(true);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('openAuthModal', handler as EventListener);
+    }
+    return () => {
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('openAuthModal', handler as EventListener);
+      }
+    };
+  }, []);
 
   // Устанавливаем CSS-переменную с шириной сайдбара, чтобы layout мог её использовать
   useEffect(() => {
@@ -36,7 +52,7 @@ export const Sidebar = () => {
       {/* Логотип и кнопка collapse */}
       <div className={`flex items-center justify-between ${isOpen ? 'p-4' : null} border-b border-gray-200`}>
         {isOpen && (
-          <Link href={ROUTES.HOME} className="text-2xl font-bold text-primary text-black">
+          <Link href={withLocale(ROUTES.HOME, locale)} className="text-2xl font-bold text-primary text-black">
             Usta.uz
           </Link>
         )}
@@ -56,13 +72,13 @@ export const Sidebar = () => {
         </div>
       )}
 
-      {/* Навигация */}
-      <nav className="flex-1">
-        <SidebarNav isOpen={isOpen} />
-      </nav>
+      {/* Навигация (только для авторизованных) */}
+      <SidebarContent isOpen={isOpen} />
 
-      {/* Профиль в нижней части */}
-      <ProfileBlock isOpen={isOpen} />
+      {/* Переключатель языка внизу */}
+      <LocaleSwitcher isOpen={isOpen} />
+      {/* Модал авторизации, открывается глобальным событием */}
+      <AuthModal isOpen={isAuthModalOpen} onClose={() => setAuthModalOpen(false)} />
     </aside>
   );
 };

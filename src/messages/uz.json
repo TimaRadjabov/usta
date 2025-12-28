@@ -1,0 +1,13 @@
+{
+  "Auth": {
+    "otp_title": "Raqamni tasdiqlang",
+    "otp_subtitle": "Telefoningizga yuborilgan kodni kiriting",
+    "verify_button": "Tasdiqlash",
+    "resend_after": "Qayta yuborish {seconds} soniyadan keyin"
+  },
+  "Common": {
+    "login": "Kirish",
+    "logout": "Chiqish",
+    "home": "Bosh sahifa"
+  }
+}

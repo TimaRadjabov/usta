@@ -1,7 +1,13 @@
-import type { NextConfig } from "next";
+import createNextIntlPlugin from 'next-intl/plugin';
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const withNextIntl = createNextIntlPlugin(
+  './src/i18n/request.ts'
+);
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Turbopack может требовать явного указания транпиляции для локальных библиотек
+  transpilePackages: ['next-intl'],
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

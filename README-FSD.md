@@ -115,12 +115,21 @@ import { MasterCard } from '@widgets/masterCard';
 
 #### `shared/api/` — API-клиент
 ```typescript
-// shared/api/client.ts
-import { createApiClient } from '@shared/api';
+// shared/api/index.ts
+import { api, handleApiError } from '@shared/api';
 
-const api = createApiClient(API_BASE_URL);
-await api.get('/masters');
+// Использование готового инстанса axios с interceptors
+// Автоматически добавляет токен авторизации из Zustand store
+const { data } = await api.get('/masters');
 await api.post('/orders', { data });
+
+// Обработка ошибок
+try {
+  await api.post('/orders', { data });
+} catch (error) {
+  const apiError = handleApiError(error);
+  console.error(apiError.message, apiError.statusCode);
+}
 ```
 
 #### `shared/hooks/` — Custom Hooks

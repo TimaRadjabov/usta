@@ -1,0 +1,14 @@
+{
+  "Auth": {
+    "login_title": "Вход в систему",
+    "send_code": "Отправить код",
+    "verify_code": "Подтвердить",
+    "change_phone_number": "Изменить номер",
+    "login_subtitle": "Войдите, чтобы продолжить",
+    "phone_label": "Номер телефона"
+  },
+  "Index": {
+    "welcome_subtitle": "Найдите лучшего мастера для вашего дома",
+    "get_started": "Начать"
+  }
+}

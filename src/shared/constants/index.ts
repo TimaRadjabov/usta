@@ -3,7 +3,7 @@
  */
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 export const APP_NAME = 'Usta.uz';
 
@@ -48,3 +48,13 @@ export const SERVICE_CATEGORIES = [
   { id: '5', name: 'Уборка', icon: '🧹' },
   { id: '6', name: 'Ремонт окон', icon: '🪟' },
 ] as const;
+
+/**
+ * Префиксирует путь текущей локалью. Если `path` === '/' возвращает '/{locale}'
+ * Важно: не добавляет завершающий слеш для корня.
+ */
+export function withLocale(path: string, locale?: string) {
+  if (!locale) return path;
+  const normalized = path === '/' ? '' : path;
+  return `/${locale}${normalized}`;
+}

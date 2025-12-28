@@ -1,0 +1,15 @@
+{
+  "Auth": {
+    "login_title": "Tizimga kirish",
+    "send_code": "Kodni yuborish",
+    "verify_code": "Tasdiqlash",
+    "change_phone_number": "Telefon raqamini o'zgartirish",
+    "login_subtitle": "Войдите, чтобы продолжить",
+    "phone_label": "Номер телефона"
+  },
+  "Index": {
+    "welcome_subtitle": "Uyingiz uchun eng yaxshi ustani toping",
+    "get_started": "Boshlash"
+  }
+}
+

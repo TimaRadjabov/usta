@@ -5,7 +5,8 @@
 'use client';
 
 import React from 'react';
-import { ROUTES } from '@shared/constants';
+import { ROUTES, withLocale } from '@shared/constants';
+import { useLocale } from 'next-intl';
 import { NavItem } from './NavItem';
 import { Home, Users, Star, Plus, MessageCircle, Heart } from 'lucide-react';
 
@@ -13,8 +14,17 @@ interface SidebarNavProps {
   isOpen: boolean;
 }
 
+interface NavEntry {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+  badge?: number;
+}
+
 export const SidebarNav = ({ isOpen }: SidebarNavProps) => {
-  const navItems = [
+  const locale = useLocale();
+
+  const navItems: NavEntry[] = [
     {
       href: ROUTES.HOME,
       label: 'Главная',
@@ -59,11 +69,11 @@ export const SidebarNav = ({ isOpen }: SidebarNavProps) => {
       {navItems.map((item) => (
         <NavItem
           key={item.href}
-          href={item.href}
+          href={withLocale(item.href, locale)}
           label={item.label}
           icon={item.icon}
           isOpen={isOpen}
-          badge={(item as any).badge}
+          badge={item.badge}
         />
       ))}
     </div>
